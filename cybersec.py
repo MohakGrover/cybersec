@@ -75,9 +75,15 @@ class AllTools(HackingToolsCollection):
 
 if __name__ == "__main__":
     try:
-        if system() == 'Linux':
-            fpath = "/home/cybersec.txt"
-            if not os.path.exists(fpath):
+        home_dir = os.path.expanduser("~")
+        fpath = os.path.join(home_dir, ".cybersec_path.txt")
+        
+        if system() == "Windows":
+            print("\033[91m [!] Warning: Most tools in this collection are designed for Linux (Debian).")
+            print(" [!] Some functions may not work correctly on Windows.\033[0m")
+            sleep(1)
+
+        if not os.path.exists(fpath):
                 os.system('clear')
                 # run.menu()
                 print("""\033[36m
@@ -113,38 +119,28 @@ if __name__ == "__main__":
                                                                                                                               """)
                 choice = input("CodingRanjith =>> ")
 
-                if choice == "1":
-                    inpath = input("Enter Path (with Directory Name) >> ")
-                    with open(fpath, "w") as f:
-                        f.write(inpath)
-                    print(f"Successfully Set Path to: {inpath}")
-                elif choice == "2":
-                    autopath = "/home/cybersec/"
-                    with open(fpath, "w") as f:
-                        f.write(autopath)
-                    print(f"Your Default Path Is: {autopath}")
-                    sleep(3)
-                else:
-                    print("Try Again..!!")
-                    exit(0)
+            if choice == "1":
+                inpath = input("Enter Path (with Directory Name) >> ")
+                inpath = os.path.abspath(inpath)
+                with open(fpath, "w") as f:
+                    f.write(inpath)
+                print(f"Successfully Set Path to: {inpath}")
+            elif choice == "2":
+                autopath = os.path.join(home_dir, "cybersec")
+                with open(fpath, "w") as f:
+                    f.write(autopath)
+                print(f"Your Default Path Is: {autopath}")
+                sleep(2)
+            else:
+                print("Try Again..!!")
+                exit(0)
 
-            with open(fpath) as f:
-                archive = f.readline()
-                if not os.path.exists(archive):
-                    os.mkdir(archive)
-                os.chdir(archive)
-                AllTools().show_options()
-
-        # If not Linux and probably Windows
-        elif system() == "Windows":
-            print(
-                r"\033[91m Please Run This Tool On A Debian System For Best Results\e[00m"
-            )
-            sleep(2)
-            webbrowser.open_new_tab("https://tinyurl.com/y522modc")
-
-        else:
-            print("Please Check Your System or Open New Issue ...")
+        with open(fpath) as f:
+            archive = f.readline().strip()
+            if not os.path.exists(archive):
+                os.makedirs(archive, exist_ok=True)
+            os.chdir(archive)
+            AllTools().show_options()
 
     except KeyboardInterrupt:
         print("\nExiting ..!!!")
